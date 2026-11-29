@@ -27,7 +27,7 @@ This is a guided build, not a copy and paste. Each step has:
 
 **Figure out:**
 - Debian 12 or Ubuntu Server 24.04. Pick one and write down why.
-- Specs: 2 cores, 3 to 4GB RAM, 40GB disk, IP `10.10.99.20`. DC01 is shut down to free RAM.
+- Specs: 2 cores, 3 to 4GB RAM, 45GB disk, IP `10.10.99.20`. DC01 is shut down to free RAM.
 - How to set a static IP on your chosen distro. Debian and Ubuntu do it differently (`/etc/network/interfaces` vs netplan).
 
 **Check:** from your laptop, `ssh <user>@10.10.99.20` works and `ping 1.1.1.1` works from the VM.
@@ -38,7 +38,7 @@ This is a guided build, not a copy and paste. Each step has:
 |---|---|
 | Name | docker01 |
 | OS | Ubuntu Server LTS |
-| CPU / RAM / Disk | 2 cores, 4GB (ballooning on), 40GB (discard, SSD emulation) |
+| CPU / RAM / Disk | 2 cores, 4GB (ballooning on), 45GB (discard, SSD emulation) |
 | Network | vmbr0, VirtIO, interface `ens18` |
 | IP | 10.10.99.20/24, gateway 10.10.99.1 |
 | DNS | 1.1.1.1, 8.8.8.8 (temporary, DC01 is off) |

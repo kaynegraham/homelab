@@ -8,9 +8,9 @@
 |---|---|
 | Model | Dell OptiPlex 7040 SFF |
 | CPU | Intel Core i5-6500, 4 cores @ 3.2GHz |
-| RAM | 8GB DDR4-2133 (2x4GB), 2 of 4 slots free, max 64GB |
+| RAM | 24GB DDR4-2133 (2x8GB + 2x4GB), all 4 slots used, max 64GB |
 | Storage | 1TB Crucial BX500 SATA SSD |
-| M.2 slot | Free, supports NVMe |
+| M.2 slot | Samsung 960 EVO 250GB NVMe, backup storage (see below) |
 | NIC | 1x onboard gigabit |
 | Boot mode | Legacy BIOS |
 
@@ -26,7 +26,7 @@
 | NIC | 1x onboard gigabit |
 | Boot mode | UEFI |
 
-See [06](06-pve02-cluster.md). Takes the same RAM as pve01, so pve01's 2x4GB sticks move here after the upgrade.
+See [06](06-pve02-cluster.md). The plan was to move RAM across from pve01, but it didn't fit, so pve02 stays on 8GB and pve01 kept all four sticks.
 
 ## Coming soon
 
@@ -34,11 +34,11 @@ See [06](06-pve02-cluster.md). Takes the same RAM as pve01, so pve01's 2x4GB sti
 |---|---|
 | Small NUC | QDevice for the cluster, third vote. Low power, runs 24/7. |
 
-## Spare parts
+## Backup drive
 
-| Part | Notes |
-|---|---|
-| Samsung 960 EVO 250GB NVMe | Spare, not in use yet |
+The Samsung 960 EVO sits in pve01's M.2 slot (`SLOT3_M.2`, next to the RAM, under the drive cage). Installed and wiped. Next step is turning it into the backup repository for Veeam.
+
+On the 7040 SFF the drive cage swings up on a hinge, and the M.2 slot is just right of the RAM above `SATA0`. The screw post sits a few centimetres below the slot.
 
 ## Other gear
 
@@ -49,16 +49,17 @@ See [06](06-pve02-cluster.md). Takes the same RAM as pve01, so pve01's 2x4GB sti
 
 ## Current limits
 
-- **RAM:** 8GB is the main bottleneck. With DC01 on 3GB, the host sits around 60% used. There's no room for DC02, a client and a Docker VM.
+- **RAM:** pve01 has room now at 24GB. pve02 is the tight one at 8GB with DC02 on it, so new VMs go on pve01 first.
 - **Disk:** the BX500 has no DRAM cache, so it slows down under sustained writes. IO delay hit around 36% while installing Windows Server.
 
 ## Upgrade plan
 
 | Priority | Upgrade | Why |
 |---|---|---|
-| 1 | 2x8GB DDR4-2133 desktop RAM (Crucial CT8G4DFD8213) in the free slots, 24GB total | Room for DC01, DC02, a Windows 11 client and the Docker VM. Same speed as the existing sticks. |
+| Done | 2x8GB DDR4-2133 desktop RAM (Crucial CT8G4DFD8213) in the free slots, 24GB total | Room for DC01, a Windows 11 client, the Docker VM and Veeam. |
 | Later | Swap the 2x4GB sticks for 2x8GB or 2x16GB | 32GB or 48GB once the lab grows |
-| 2 | NVMe SSD with DRAM cache in the M.2 slot, used as VM storage | Cuts IO delay. No reinstall needed, keep the BX500 for Proxmox and ISOs. |
+| Done | NVMe in the M.2 slot | Used for backups instead of VM storage, so backups live on a different disk from the VMs. |
+| Next | More RAM for pve02 | 8GB limits what can fail over to it. |
 | Later | USB NIC (RTL8156B) or a box with two NICs | Needed for OPNsense |
 
 ## Buying notes

@@ -58,7 +58,7 @@ Full details in [network.md](docs/network.md).
 | 05 | [Reverse proxy and HTTPS: Nginx Proxy Manager, wildcard cert](docs/05-reverse-proxy.md) | Done |
 | 06 | [pve02 and a two node cluster](docs/06-pve02-cluster.md) | Done |
 | 07 | [DC02: second domain controller on pve02](docs/07-dc02.md) | In progress |
-| 08 | Windows 11 client, DHCP failover and first GPOs (LAPS, time zone, lockout) | Next |
+| 08 | [Windows 11 client, DHCP failover and first GPOs](docs/08-win11-client.md) | Next |
 | 09 | [Backups with Veeam Community Edition](docs/09-veeam.md) | Done, offsite copy next |
 | 10 | QDevice on a NUC (third cluster vote), then replicated storage and HA for docker01 | Coming soon |
 | 11 | Cloudflare Tunnel and Access: public status page | Planned |
@@ -73,7 +73,7 @@ Full details in [network.md](docs/network.md).
 - [x] Turn on logging for the FortiGate implicit deny rule
 - [x] Remove the leftover `ts01` container (VM 100)
 - [x] Approve the 10.10.99.0/24 subnet route in Tailscale
-- [ ] DC02 health checks and failover test, see [07](docs/07-dc02.md)
+- [x] DC02 health checks and failover test, see [07](docs/07-dc02.md)
 - [x] Veeam backups running nightly, restore tested, see [09](docs/09-veeam.md)
 - [ ] Offsite copy with rclone and Backblaze B2
 - [ ] Cooling for pve01: BIOS Fan Control Override, repaste, a fan for summer

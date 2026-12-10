@@ -14,11 +14,12 @@ Home lab for learning Windows Server, Active Directory, Linux, Docker and networ
 
 ## At a glance
 
-- **Hypervisors:** Proxmox VE 9 cluster `twilight`, pve01 (Dell OptiPlex 7040 SFF) and pve02 (i5 desktop tower)
+- **Hypervisors:** Proxmox VE 9 cluster `twilight`, pve01 (Dell OptiPlex 7040 SFF, 24GB) and pve02 (i5 desktop tower, 8GB)
 - **Firewall:** FortiGate 60E
 - **Domain:** `lab.twilight` (NetBIOS `TWILIGHT`)
 - **Lab subnet:** `10.10.99.0/24`
 - **Remote access:** Tailscale on both Proxmox hosts, split DNS for lab names
+- **Backups:** Veeam Backup & Replication 13 Community Edition, nightly jobs for the DCs and docker01
 - **Services:** Uptime Kuma, Portainer, Homarr, Pi-hole, Nginx Proxy Manager and a custom lab-stats panel on docker01
 - **Web UIs:** `https://<service>.twilight.goaround.lol`, real Let's Encrypt wildcard cert
 
@@ -41,6 +42,7 @@ Home router (192.168.1.0/24)
           |-- DC01     10.10.99.11
           |-- DC02     10.10.99.12
           |-- docker01 10.10.99.20
+          |-- VBR01    10.10.99.30
 ```
 
 Full details in [network.md](docs/network.md).
@@ -56,11 +58,12 @@ Full details in [network.md](docs/network.md).
 | 05 | [Reverse proxy and HTTPS: Nginx Proxy Manager, wildcard cert](docs/05-reverse-proxy.md) | Done |
 | 06 | [pve02 and a two node cluster](docs/06-pve02-cluster.md) | Done |
 | 07 | [DC02: second domain controller on pve02](docs/07-dc02.md) | In progress |
-| 08 | QDevice on a NUC (third cluster vote), then replicated storage and HA for docker01 | Coming soon |
-| 09 | Cloudflare Tunnel and Access: public status page | Planned |
-| 10 | Windows 11 client, OUs and GPOs | Planned |
-| 11 | AD Certificate Services (internal CA) | Planned |
-| 12 | WireGuard inside the lab | Planned |
+| 08 | Windows 11 client, DHCP failover and first GPOs (LAPS, time zone, lockout) | Next |
+| 09 | [Backups with Veeam Community Edition](docs/09-veeam.md) | Done, offsite copy next |
+| 10 | QDevice on a NUC (third cluster vote), then replicated storage and HA for docker01 | Coming soon |
+| 11 | Cloudflare Tunnel and Access: public status page | Planned |
+| 12 | AD Certificate Services (internal CA) | Planned |
+| 13 | WireGuard inside the lab | Planned |
 
 ## To do
 
@@ -71,4 +74,6 @@ Full details in [network.md](docs/network.md).
 - [x] Remove the leftover `ts01` container (VM 100)
 - [x] Approve the 10.10.99.0/24 subnet route in Tailscale
 - [ ] DC02 health checks and failover test, see [07](docs/07-dc02.md)
-
+- [x] Veeam backups running nightly, restore tested, see [09](docs/09-veeam.md)
+- [ ] Offsite copy with rclone and Backblaze B2
+- [ ] Cooling for pve01: BIOS Fan Control Override, repaste, a fan for summer

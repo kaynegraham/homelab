@@ -23,6 +23,8 @@
 | QDevice (NUC) | 10.10.99.4 | Coming soon, third cluster vote |
 | DC01 | 10.10.99.11 | Domain controller, DNS |
 | DC02 | 10.10.99.12 | Domain controller, DNS, on pve02. See [07](07-dc02.md) |
+| VBR01 | 10.10.99.30 | Veeam Backup & Replication, see [09](09-veeam.md) |
+| Veeam workers | 10.10.99.31, .32 | One per Proxmox node, powered on during jobs |
 | docker01 | 10.10.99.20 | Ubuntu Server, Docker host, see [04](04-docker-host.md). lab-stats on 8083. |
 | Clients | 10.10.99.100 to 150 | Reserved for DHCP from DC01 later |
 
